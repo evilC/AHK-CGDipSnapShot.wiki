@@ -139,11 +139,12 @@ There is nothing stopping you from capturing multiple snapshots!
 snaps := [new CGdipSnapshot(500,400,10,10), new CGdipSnapshot(500,400,10,10), new CGdipSnapshot(500,400,10,10)]
 
 snaps[1].TakeSnapshot()
-Snaps[1].SaveSnapshot("img1.png")
 Sleep 10
 snaps[2].TakeSnapshot()
-Snaps[2].SaveSnapshot("img2.png")
 Sleep 10
 snaps[3].TakeSnapshot()
+
+Snaps[1].SaveSnapshot("img1.png")
+Snaps[2].SaveSnapshot("img2.png")
 Snaps[3].SaveSnapshot("img3.png")
 ```
