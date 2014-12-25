@@ -120,7 +120,8 @@ c1:			Colour 1. (Object Format, as output by ToRGB)
 c2: 		Colour 2. (Object Format, as output by ToRGB)
 
 Returns an object.
-If {r:1, g: 1, b:1} and {r:3, g:3, b:3} were passed in as c1 and c2, the output would be:
+If {r:1, g: 1, b:1} and {r:3, g:3, b:3} were passed in as c1 and c2...
+The output would be:
 {r:2, b:2, g:2}
 
 Example:
