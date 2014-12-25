@@ -1,5 +1,6 @@
 #Usage
 
+## Quickstart
 Include the library.
 ```
 #include <CGdipSnapshot>
@@ -21,8 +22,9 @@ snap.PixelGetColor(505,405)
 ```
 
 ---
-#Command Reference
+# Reference
 
+##Instantiating the class
 ###myobj := new CGdipSnapshot(x,y,width,height)
 Creates a new snapshot object.
 ```
@@ -32,7 +34,7 @@ width:		The width of the Snapshot
 height:		The height of the Snapshot
 
 Example:
-snap := new CGdipSnapshot(500,400,10,10)
+snap := new CGdipSnapshot(500,400,10,10) ; a 10x10 Snapshot at 500x500
 ```
 
 ###TakeSnapshot()
@@ -128,3 +130,20 @@ Example:
 match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3})
 ```
 
+---
+##Advanced
+
+There is nothing stopping you from capturing multiple snapshots!
+```
+#include <CGdipSnapshot>
+snaps := [new CGdipSnapshot(500,400,10,10), new CGdipSnapshot(500,400,10,10), new CGdipSnapshot(500,400,10,10)]
+
+snaps[1].TakeSnapshot()
+Snaps[1].SaveSnapshot("img1.png")
+Sleep 10
+snaps[2].TakeSnapshot()
+Snaps[2].SaveSnapshot("img2.png")
+Sleep 10
+snaps[3].TakeSnapshot()
+Snaps[3].SaveSnapshot("img3.png")
+```
