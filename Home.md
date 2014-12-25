@@ -42,3 +42,18 @@ Gui, Show
 This places the HWND of the text box in the variable `SnapshotPreview`.
 Then `ShowSnapshot(SnapshotPreview)` to show the snapshot in place of the Text Box.
 
+###SaveSnapshot(filename, quality := 100)
+Saves a Snapshot to a file.
+```
+filename:	Path and filename to save to.   
+quality: 	When using JPEG, Quality value (1-100)
+
+Extension dictates format.   
+Supported extensions are: .BMP,.DIB,.RLE,.JPG,.JPEG,.JPE,.JFIF,.GIF,.TIF,.TIFF,.PNG
+
+Examples:
+snap.SaveSnapshot("myfile.jpg")		; JPEG format, 100%
+snap.SaveSnapshot("myfile.jpg", 85)	; JPEG format, 85%
+snap.SaveSnapshot("myfile.png")		; PNG format
+
+```
