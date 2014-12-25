@@ -23,6 +23,18 @@ snap.PixelGetColor(505,405)
 ---
 #Command Reference
 
+###myobj := new CGdipSnapshot(x,y,width,height)
+Creates a new snapshot object.
+```
+x:			The x coordinate of the top left of the Snapshot
+y:			The y coordinate of the top left of the Snapshot
+width:		The width of the Snapshot
+height:		The height of the Snapshot
+
+Example:
+snap := new CGdipSnapshot(500,400,10,10)
+```
+
 ###TakeSnapshot()
 Takes a snapshot.
 ```
@@ -55,5 +67,63 @@ Examples:
 snap.SaveSnapshot("myfile.jpg")		; JPEG format, 100%
 snap.SaveSnapshot("myfile.jpg", 85)	; JPEG format, 85%
 snap.SaveSnapshot("myfile.png")		; PNG format
-
 ```
+
+###PixelGetColor(x,y)
+Gets RGB value for pixel at screen coordinates x,y.
+Returns -1 if coordinates are outside the Snapshot area.
+Analagous to AHK's `PixelGetColor`.
+```
+x: The x (screen!) coordinate to check the colour of.
+y: The y (screen!) coordinate to check the colour of.
+```
+
+###SnapshotGetColor(x,y)
+Gets RGB value for pixel at Snapshot coordinate x,y.
+If the Snapshot starts at 100,100 then Snapshot coordinate 5,5 is equivalent to Screen coordinate 105, 105...
+**NOTE: SNAPSHOT COORDINATES START AT 0,0 not 1,1 !!**
+```
+x: The x coordinate within the Snapshot to check the colour of.
+y: The y coordinate within the Snapshot to check the colour of.
+
+Example:
+snap.SnapshotGetColor(x,y)
+```
+
+###ToRGB(colour)
+Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.
+```
+colour: RGB hex value
+
+Example:
+mycol := snap.SnapshotGetColor(1,1)
+mycol := snap.ToRGB(0xFF00FF)
+```
+
+###Compare(c1,c2,tolerance)
+Compares two colours with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
+```
+c1:			Colour 1. (Object Format, as output by ToRGB)
+c2: 		Colour 2. (Object Format, as output by ToRGB)
+tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
+
+Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
+
+Example:
+match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
+```
+
+###Diff(c1,c2)
+Returns the difference between c1 and c2.
+```
+c1:			Colour 1. (Object Format, as output by ToRGB)
+c2: 		Colour 2. (Object Format, as output by ToRGB)
+
+Returns an object.
+If {r:1, g: 1, b:1} and {r:3, g:3, b:3} were passed in as c1 and c2, the output would be:
+{r:2, b:2, g:2}
+
+Example:
+match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3})
+```
+
