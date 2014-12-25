@@ -61,7 +61,7 @@ filename:	Path and filename to save to.
 quality: 	When using JPEG, Quality value (1-100)
 
 Extension dictates format.   
-Supported extensions are: .BMP,.DIB,.RLE,.JPG,.JPEG,.JPE,.JFIF,.GIF,.TIF,.TIFF,.PNG
+Supported extensions: BMP, DIB, RLE, JPG, JPEG, JPE, JFIF, GIF, TIF, TIFF, PNG
 
 Examples:
 snap.SaveSnapshot("myfile.jpg")		; JPEG format, 100%
