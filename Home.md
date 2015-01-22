@@ -61,6 +61,8 @@ snap.TakeSnaphot()
 ```
 The Snapshot can be queried with the various commands provided, or can be accessed directly via `snap.pBitmap`
 
+- - -
+
 ###SetCoords(object)
 Move or resize the snapshot.  
 Doing this will delete any image currently held in memory.  
@@ -69,6 +71,9 @@ example:
 ```
 snap.SetCoords({x:100, w:100})
 ```
+
+- - -
+
 ###GetCoords()
 Retrieve the coordinates of the snapshot.
 example:
