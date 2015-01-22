@@ -97,7 +97,7 @@ snap.SaveSnapshot("myfile.png")		; PNG format
 ###Color Objects
 
 All pixel inspection and comparison functions return and operate upon Color Objects.  
-#####Properties
+####Properties
 For a Color Object `col`:
 ######col.rgb = The color's Hex value (eg 0xFF0000)
 ######col.r   = The color's decimal Red value (eg 255)
@@ -105,14 +105,16 @@ For a Color Object `col`:
 ######col.b   = Blue value  
 
 
-#####Methods:
-######Diff(col2) - Returns the difference between the Color Object and another.
+####Methods:
+#####Diff(col2)
+Returns the difference between the Color Object and another.
 Note: There is 255 difference between `255,255,0` and `255,0,0` !
 ```
 diff := col1.Diff(col2,50)
 ```
-######Compare(col2,[tol]) - Compares to another Color Object, optionally with a tolerance (default 20)
-Logically the same as if (col1.Diff(col2) < tol)
+#####Compare(col2,[tol])
+Compares to another Color Object, optionally with a tolerance (default 20)
+Logically the same as `if (col1.Diff(col2) < tol)`
 
 ```
 if (col1.Compare(col2){
@@ -125,13 +127,22 @@ if (col1.Compare(col2){
 This is not a function, but an array of Objects that you can interact with.  
 It is the primary intended method to read pixel colors, as it provides a caching mechanism that avoids unnecessary DLL calls (For example to read the color of a pixel you have already read).  
 For each x/y coordinate, there are various methods and functions available.  
-x and y are relative to the *Ccreen*, but must be inside the *Snapshot* area. If not, *-1* is returned.
+`x` and `y` are relative to the `Screen`, but must be inside the *Snapshot* area. If not, `-1` is returned.  
+**NOTE: SNAPSHOT COORDINATES START AT 0,0 not 1,1 !!**
 
 
---
+Examples:
+```
+val := snap.PixelScreen[100,00].rgb
+```
+```
+val := snap1.PixelScreen[100,100].Compare(snap2.PixelScreen[100,100])
+```
+
+---
 
 ###PixelSnapshot[x,y]
-Identical to PixelScreen, but coordinates are relative to the Snapshot.  
+Identical to PixelScreen, but `x` and `y` are relative to the `Snapshot`.  
 For example:
 ```
 snap := new CGDipSnapshot(100,100,10,10)
@@ -148,6 +159,7 @@ val2 := snap.PixelSnapshot[0,0].rgb
 Gets RGB value for pixel at screen coordinates x,y.
 Returns -1 if coordinates are outside the Snapshot area.
 Analagous to AHK's `PixelGetColor`.
+**Warning** : It is advised you use the `PixelScreen` array instead of `PixelGetColor`.
 ```
 x: The x (screen!) coordinate to check the colour of.
 y: The y (screen!) coordinate to check the colour of.
@@ -156,7 +168,7 @@ y: The y (screen!) coordinate to check the colour of.
 ###SnapshotGetColor(x,y)
 Gets RGB value for pixel at Snapshot coordinate x,y.
 If the Snapshot starts at 100,100 then Snapshot coordinate 5,5 is equivalent to Screen coordinate 105, 105...
-**NOTE: SNAPSHOT COORDINATES START AT 0,0 not 1,1 !!**
+**Warning** : It is advised you use the `PixelSnap` array instead of `SnapshotGetColor`.
 ```
 x: The x coordinate within the Snapshot to check the colour of.
 y: The y coordinate within the Snapshot to check the colour of.
@@ -167,6 +179,7 @@ snap.SnapshotGetColor(x,y)
 
 ###ToRGB(colour)
 Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.
+**Note**: This does *not* return a Color Object, just an object that can be used to compare against one.
 ```
 colour: RGB hex value
 
