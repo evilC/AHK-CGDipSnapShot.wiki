@@ -254,7 +254,7 @@ match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
 
 - - -
 
-###ToRGB(colour)
+###HexToRGB(colour)
 Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.  
 **Note**: This does *not* return a Color Object, just an object that can be used to compare against one.
 ```
