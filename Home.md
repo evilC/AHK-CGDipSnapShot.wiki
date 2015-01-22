@@ -218,36 +218,9 @@ Example:
 snap.SnapshotGetColor(x,y)
 ```
 
-- - -
-
-###ToRGB(colour)
-Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.  
-**Note**: This does *not* return a Color Object, just an object that can be used to compare against one.
-```
-colour: RGB hex value
-
-Example:
-mycol := snap.SnapshotGetColor(1,1)
-mycol := snap.ToRGB(0xFF00FF)
-```
-
 * * *
 
 ##Global Functiions
-###Compare(c1,c2,tolerance)
-Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
-```
-c1:			Colour 1. (Object Format, as output by ToRGB)
-c2: 		Colour 2. (Object Format, as output by ToRGB)
-tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
-
-Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
-
-Example:
-match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
-```
-
-- - -
 
 ###Diff(c1,c2)
 Returns the difference between `c1` and `c2`.
@@ -262,6 +235,34 @@ The output would be:
 
 Example:
 match := Diff({r:1, g: 1, b:1}, {r:3, g:3, b:3})
+```
+
+- - -
+
+###PixelCompare(c1,c2,tolerance)
+Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
+```
+c1:			Colour 1. (Object Format, as output by ToRGB)
+c2: 		Colour 2. (Object Format, as output by ToRGB)
+tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
+
+Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
+
+Example:
+match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
+```
+
+- - -
+
+###ToRGB(colour)
+Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.  
+**Note**: This does *not* return a Color Object, just an object that can be used to compare against one.
+```
+colour: RGB hex value
+
+Example:
+mycol := snap.SnapshotGetColor(1,1)
+mycol := snap.ToRGB(0xFF00FF)
 ```
 
 ##Advanced
