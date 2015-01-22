@@ -61,10 +61,36 @@ snap.TakeSnaphot()
 ```
 The Snapshot can be queried with the various commands provided, or can be accessed directly via `snap.pBitmap`
 
+###SetCoords(object)
+Move or resize the snapshot.  
+Doing this will delete any image currently held in memory.  
+Only values passed in will be altered
+example:
+```
+snap.SetCoords({x:100, w:100})
+```
+###GetCoords()
+Retrieve the coordinates of the snapshot.
+example:
+```
+snap.GetCoords()
+= {x: 500, y: 400, w: 10, h: 10}
+```
+
+###Coords
+This is not a function but an array.
+Can be used to Get or Set individual values.
+Setting values deletes the image as `SetCoords` does.
+examples:
+```
+width := snap.Coords.w
+snap.Coords.x := 100
+snap.Coords.w += 10
+```
 - - -
 
 ###ShowSnapshot(hwnd)
-Show the Snapshot in the specified HWND - This allows you to show a Snapshot in your AHK GUI.
+Show the Snapshot in the specified `HWND` - This allows you to show a Snapshot in your AHK GUI.
 
 Create a regular AHK Text Box GUI item like so (The `0xE` and `hwndSnapshotPreview` bits are significant in this example):
 ```
@@ -108,7 +134,7 @@ For a Color Object `col`:
 ####Methods:
 #####Diff(col2)
 Returns the difference between the Color Object and another.
-Note: There is 255 difference between `255,255,0` and `255,0,0` !
+Note: There is `255` difference between `255,255,0` and `255,0,0` !
 ```
 diff := col1.Diff(col2,50)
 ```
@@ -127,7 +153,7 @@ if (col1.Compare(col2){
 This is not a function, but an array of Objects that you can interact with.  
 It is the primary intended method to read pixel colors, as it provides a caching mechanism that avoids unnecessary DLL calls (For example to read the color of a pixel you have already read).  
 For each x/y coordinate, there are various methods and functions available.  
-`x` and `y` are relative to the `Screen`, but must be inside the *Snapshot* area. If not, `-1` is returned.  
+`x` and `y` are relative to the *Screen*, but must be inside the *Snapshot area*. If not, `-1` is returned.  
 **NOTE: SNAPSHOT COORDINATES START AT 0,0 not 1,1 !!**
 
 
@@ -154,7 +180,7 @@ val2 := snap.PixelSnapshot[0,0].rgb
 - - -
 
 ###PixelGetColor(x,y)
-Gets RGB value for pixel at screen coordinates x,y.
+Gets RGB value for pixel at screen coordinates `x,y`.
 Returns -1 if coordinates are outside the Snapshot area.
 Analagous to AHK's `PixelGetColor`.
 **Warning** : It is advised you use the `PixelScreen` array instead of `PixelGetColor`.
@@ -167,7 +193,7 @@ y: The y (screen!) coordinate to check the colour of.
 
 ###SnapshotGetColor(x,y)
 Gets RGB value for pixel at Snapshot coordinate x,y.
-If the Snapshot starts at 100,100 then Snapshot coordinate 5,5 is equivalent to Screen coordinate 105, 105...
+If the Snapshot starts at `100,100` then Snapshot coordinate `5,5` is equivalent to Screen coordinate `105, 105`...
 **Warning** : It is advised you use the `PixelSnap` array instead of `SnapshotGetColor`.
 ```
 x: The x coordinate within the Snapshot to check the colour of.
@@ -193,7 +219,7 @@ mycol := snap.ToRGB(0xFF00FF)
 - - -
 
 ###Compare(c1,c2,tolerance)
-Compares two colours with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
+Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
 ```
 c1:			Colour 1. (Object Format, as output by ToRGB)
 c2: 		Colour 2. (Object Format, as output by ToRGB)
@@ -208,7 +234,7 @@ match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
 - - -
 
 ###Diff(c1,c2)
-Returns the difference between c1 and c2.
+Returns the difference between `c1` and `c2`.
 ```
 c1:			Colour 1. (Object Format, as output by ToRGB)
 c2: 		Colour 2. (Object Format, as output by ToRGB)
