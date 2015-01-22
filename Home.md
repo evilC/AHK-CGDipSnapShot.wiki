@@ -6,7 +6,7 @@ Include the library.
 #include <CGdipSnapshot>
 ```
 
-Create a Snapshot Object.
+Create a Snapshot Object at Screen coordinates 500,400 and of size 10x10
 ```
 snap := new CGdipSnapshot(500,400,10,10)
 ```
@@ -34,6 +34,7 @@ snap.PixelScreen[5,5].r
 = 255
 ```
 
+Note that with a Snapshot starting at `500,400`, the Screen coordinate `505,405` and the Snapshot coordinate `5,5` are the same pixel.
 ---
 # Reference
 
