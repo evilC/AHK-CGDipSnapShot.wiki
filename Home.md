@@ -77,6 +77,8 @@ snap.GetCoords()
 = {x: 500, y: 400, w: 10, h: 10}
 ```
 
+- - -
+
 ###Coords
 This is not a function but an array.
 Can be used to Get or Set individual values.
@@ -87,6 +89,14 @@ width := snap.Coords.w
 snap.Coords.x := 100
 snap.Coords.w += 10
 ```
+- - -
+
+###Compare(snapshot, tolerance := 20)
+Compares one snapshot with another.
+```
+snap1.Compare(snap2)
+```
+
 - - -
 
 ###ShowSnapshot(hwnd)
@@ -216,13 +226,6 @@ mycol := snap.SnapshotGetColor(1,1)
 mycol := snap.ToRGB(0xFF00FF)
 ```
 
-- - -
-
-###Compare(snapshot, tolerance := 20)
-Compares one snapshot with another.
-```
-snap1.Compare(snap2)
-```
 * * *
 
 ##Global Functiions
