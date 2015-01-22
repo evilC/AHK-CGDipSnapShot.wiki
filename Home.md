@@ -133,7 +133,7 @@ For a Color Object `col`:
 
 ####Methods:
 #####Diff(col2)
-Returns the difference between the Color Object and another.
+Returns the difference between the Color Object and another.  
 Note: There is `255` difference between `255,255,0` and `255,0,0` !
 ```
 diff := col1.Diff(col2,50)
@@ -180,8 +180,8 @@ val2 := snap.PixelSnapshot[0,0].rgb
 - - -
 
 ###PixelGetColor(x,y)
-Gets RGB value for pixel at screen coordinates `x,y`.
-Returns -1 if coordinates are outside the Snapshot area.
+Gets RGB value for pixel at screen coordinates `x,y`.  
+Returns -1 if coordinates are outside the Snapshot area.  
 Analagous to AHK's `PixelGetColor`.  
 **Warning** : It is advised you use the `PixelScreen` array instead of `PixelGetColor`.
 ```
@@ -192,7 +192,7 @@ y: The y (screen!) coordinate to check the colour of.
 - - -
 
 ###SnapshotGetColor(x,y)
-Gets RGB value for pixel at Snapshot coordinate x,y.
+Gets RGB value for pixel at Snapshot coordinate x,y.  
 If the Snapshot starts at `100,100` then Snapshot coordinate `5,5` is equivalent to Screen coordinate `105, 105`  
 **Warning** : It is advised you use the `PixelSnap` array instead of `SnapshotGetColor`.
 ```
@@ -206,7 +206,7 @@ snap.SnapshotGetColor(x,y)
 - - -
 
 ###ToRGB(colour)
-Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.
+Takes an RGB colour hex value (eg the result of a `PixelGetColor` call) that looks like `0xFF00FF` and converts it into an object of Decimal values like `{r: 255, g: 0, b: 255}`.  
 **Note**: This does *not* return a Color Object, just an object that can be used to compare against one.
 ```
 colour: RGB hex value
