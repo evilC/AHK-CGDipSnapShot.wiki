@@ -34,7 +34,8 @@ snap.PixelScreen[5,5].r
 = 255
 ```
 
-Note that with a Snapshot starting at *500,400*, the Screen coordinate *505,405* and the Snapshot coordinate *5,5* are the same pixel.
+Note that with a Snapshot starting at *500,400*, the Screen coordinate *505,405* and the Snapshot coordinate *5,5* refer to the *same pixel*.  
+
 ---
 # Reference
 
@@ -48,7 +49,7 @@ width:		The width of the Snapshot
 height:		The height of the Snapshot
 
 Example:
-snap := new CGdipSnapshot(500,400,10,10) ; a 10x10 Snapshot at 500x500
+snap := new CGdipSnapshot(500,400,10,10) ; a 10x10 Snapshot at 500,400
 ```
 
 ###TakeSnapshot()
