@@ -109,6 +109,17 @@ Returns the Decimal value of the Red / Green / Blue elements of the color.
 redval := snap.PixelScreen[100,100].r
 = 255
 ```
+
+###PixelSnapshot[x,y]
+Identical to PixelScreen, but coordinates are relative to the Snapshot.  
+For example:
+```
+snap := new CGDipSnapshot(100,100,10,10)
+; These two commands refer to the same pixel
+val1 := snap.PixelScreen[100,100].rgb
+val2 := snap.PixelSnapshot[0,0].rgb
+```
+
 ---
 
 
