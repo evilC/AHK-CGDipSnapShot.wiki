@@ -52,6 +52,7 @@ Example:
 snap := new CGdipSnapshot(500,400,10,10) ; a 10x10 Snapshot at 500,400
 ```
 
+## Snapshots
 ###TakeSnapshot()
 Takes a snapshot.
 ```
@@ -85,6 +86,31 @@ snap.SaveSnapshot("myfile.jpg")		; JPEG format, 100%
 snap.SaveSnapshot("myfile.jpg", 85)	; JPEG format, 85%
 snap.SaveSnapshot("myfile.png")		; PNG format
 ```
+
+---
+
+## Examining Pixels
+###PixelScreen[x,y]
+This is not a function, but an array of Objects that you can interact with.  
+It is the primary intended method to read pixel colors, as it provides a caching mechanism that avoids unnecessary DLL calls (For example to read the color of a pixel you have already read).  
+For each x/y coordinate, there are various methods and functions available.  
+x and y are relative to the *Ccreen*, but must be inside the *Snapshot* area. If not, *-1* is returned.
+
+####RGB (property)
+Returns the Hex value of the pixel.
+```
+val := snap.PixelScreen[100,100].rgb
+= 0xFF0000
+```
+
+####R/G/B (properties)
+Returns the Decimal value of the Red / Green / Blue elements of the color.
+```
+redval := snap.PixelScreen[100,100].r
+= 255
+```
+---
+
 
 ###PixelGetColor(x,y)
 Gets RGB value for pixel at screen coordinates x,y.
