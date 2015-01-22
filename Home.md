@@ -16,9 +16,22 @@ Take a Snapshot.
 snap.TakeSnapshot()
 ```
 
-Retrieve colour of pixel in Snapshot.
+Retrieve the Hex value of a pixel in the Snapshot (Screen coordinates)
 ```
-snap.PixelGetColor(505,405)
+snap.PixelScreen[505,405].rgb
+= 0xFF0000
+```
+
+Retrieve the (Decimal) Red value of a pixel in the Snapshot (Screen coordinates)
+```
+snap.PixelScreen[505,405].r
+= 255
+```
+
+Retrieve the (Decimal) Red value of a pixel in the Snapshot (Snapshot coordinates)
+```
+snap.PixelScreen[5,5].r
+= 255
 ```
 
 ---
