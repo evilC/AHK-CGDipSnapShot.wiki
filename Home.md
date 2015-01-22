@@ -139,7 +139,7 @@ Note: There is `255` difference between `255,255,0` and `255,0,0` !
 diff := col1.Diff(col2,50)
 ```
 #####Compare(col2,[tol])
-Compares to another Color Object, optionally with a tolerance (default 20)
+Compares to another Color Object, optionally with a tolerance (default 20).  
 Logically the same as `if (col1.Diff(col2) < tol)`
 
 ```
