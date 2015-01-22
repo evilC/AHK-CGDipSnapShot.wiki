@@ -182,7 +182,7 @@ val2 := snap.PixelSnapshot[0,0].rgb
 ###PixelGetColor(x,y)
 Gets RGB value for pixel at screen coordinates `x,y`.
 Returns -1 if coordinates are outside the Snapshot area.
-Analagous to AHK's `PixelGetColor`.
+Analagous to AHK's `PixelGetColor`.  
 **Warning** : It is advised you use the `PixelScreen` array instead of `PixelGetColor`.
 ```
 x: The x (screen!) coordinate to check the colour of.
@@ -193,7 +193,7 @@ y: The y (screen!) coordinate to check the colour of.
 
 ###SnapshotGetColor(x,y)
 Gets RGB value for pixel at Snapshot coordinate x,y.
-If the Snapshot starts at `100,100` then Snapshot coordinate `5,5` is equivalent to Screen coordinate `105, 105`...
+If the Snapshot starts at `100,100` then Snapshot coordinate `5,5` is equivalent to Screen coordinate `105, 105`  
 **Warning** : It is advised you use the `PixelSnap` array instead of `SnapshotGetColor`.
 ```
 x: The x coordinate within the Snapshot to check the colour of.
