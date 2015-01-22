@@ -95,25 +95,26 @@ snap.SaveSnapshot("myfile.png")		; PNG format
 
 ## Examining Pixels
 ###Color Objects
+
 All pixel inspection and comparison functions return and operate upon Color Objects.  
-Color Objects have some useful properties - For a Color Object `col`:
+#####Properties
+For a Color Object `col`:
 ######col.rgb = The color's Hex value (eg 0xFF0000)
 ######col.r   = The color's decimal Red value (eg 255)
 ######col.g   = Green value
 ######col.b   = Blue value  
 
 
-They also have some useful methods:  
+#####Methods:
 ######Diff(col2) - Returns the difference between the Color Object and another.
+Note: There is 255 difference between `255,255,0` and `255,0,0` !
 ```
-
-There is 255 difference between 255,255,0 and 255,0,0 !
-eg: diff := col1.Diff(col2,50)
-
-Compare(col2,[tol]) - Compares to another Color Object, optionally with a tolerance (default 20)
+diff := col1.Diff(col2,50)
+```
+######Compare(col2,[tol]) - Compares to another Color Object, optionally with a tolerance (default 20)
 Logically the same as if (col1.Diff(col2) < tol)
 
-example:
+```
 if (col1.Compare(col2){
    msgbox col1 is very similar to col2
 })
