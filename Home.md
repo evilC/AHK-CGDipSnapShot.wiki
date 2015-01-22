@@ -6,7 +6,7 @@ Include the library.
 #include <CGdipSnapshot>
 ```
 
-Create a Snapshot Object at Screen coordinates 500,400 and of size 10x10
+Create a Snapshot Object at Screen coordinates `500,400` and of size `10x10`
 ```
 snap := new CGdipSnapshot(500,400,10,10)
 ```
@@ -16,27 +16,28 @@ Take a Snapshot.
 snap.TakeSnapshot()
 ```
 
-Retrieve the Hex value of a pixel in the Snapshot (Screen coordinates)
+Retrieve the Hex value of a pixel in the Snapshot (**Screen** coordinates)
 ```
 snap.PixelScreen[505,405].rgb
 = 0xFF0000
 ```
 
-Retrieve the (Decimal) Red value of a pixel in the Snapshot (Screen coordinates)
+Retrieve the (Decimal) Red value of a pixel in the Snapshot (**Screen** coordinates)
 ```
 snap.PixelScreen[505,405].r
 = 255
 ```
 
-Retrieve the (Decimal) Red value of a pixel in the Snapshot (Snapshot coordinates)
+Retrieve the (Decimal) Red value of a pixel in the Snapshot (**Snapshot** coordinates)
 ```
 snap.PixelScreen[5,5].r
 = 255
 ```
 
-Note that with a Snapshot starting at *500,400*, the Screen coordinate *505,405* and the Snapshot coordinate *5,5* refer to the *same pixel*.  
+Note that with a Snapshot starting at `500,400`, the Screen coordinate `505,405` and the Snapshot coordinate `5,5` refer to the *same pixel*.  
 
----
+* * *
+
 # Reference
 
 ##Instantiating the class
@@ -56,10 +57,11 @@ snap := new CGdipSnapshot(500,400,10,10) ; a 10x10 Snapshot at 500,400
 ###TakeSnapshot()
 Takes a snapshot.
 ```
-Example:
 snap.TakeSnaphot()
 ```
 The Snapshot can be queried with the various commands provided, or can be accessed directly via `snap.pBitmap`
+
+- - -
 
 ###ShowSnapshot(hwnd)
 Show the Snapshot in the specified HWND - This allows you to show a Snapshot in your AHK GUI.
@@ -71,6 +73,8 @@ Gui, Show
 ```
 This places the HWND of the text box in the variable `SnapshotPreview`.
 Then `ShowSnapshot(SnapshotPreview)` to show the snapshot in place of the Text Box.
+
+- - -
 
 ###SaveSnapshot(filename, quality := 100)
 Saves a Snapshot to a file.
@@ -90,25 +94,40 @@ snap.SaveSnapshot("myfile.png")		; PNG format
 ---
 
 ## Examining Pixels
+###Color Objects
+All pixel inspection and comparison functions return and operate upon Color Objects.  
+Color Objects have some useful properties - For a Color Object `col`:
+```
+col.rgb = The color's Hex value (eg 0xFF0000)
+col.r   = The color's decimal Red value (eg 255)
+col.g   = Green value
+col.b   = Blue value
+```
+
+They also have some useful methods:
+```
+Diff(col2) - Returns the difference between the Color Object and another.
+There is 255 difference between 255,255,0 and 255,0,0 !
+eg: diff := col1.Diff(col2,50)
+
+Compare(col2,[tol]) - Compares to another Color Object, optionally with a tolerance (default 20)
+Logically the same as if (col1.Diff(col2) < tol)
+
+example:
+if (col1.Compare(col2){
+   msgbox col1 is very similar to col2
+})
+```
+- - - 
+
 ###PixelScreen[x,y]
 This is not a function, but an array of Objects that you can interact with.  
 It is the primary intended method to read pixel colors, as it provides a caching mechanism that avoids unnecessary DLL calls (For example to read the color of a pixel you have already read).  
 For each x/y coordinate, there are various methods and functions available.  
 x and y are relative to the *Ccreen*, but must be inside the *Snapshot* area. If not, *-1* is returned.
 
-####RGB (property)
-Returns the Hex value of the pixel.
-```
-val := snap.PixelScreen[100,100].rgb
-= 0xFF0000
-```
 
-####R/G/B (properties)
-Returns the Decimal value of the Red / Green / Blue elements of the color.
-```
-redval := snap.PixelScreen[100,100].r
-= 255
-```
+--
 
 ###PixelSnapshot[x,y]
 Identical to PixelScreen, but coordinates are relative to the Snapshot.  
@@ -119,6 +138,7 @@ snap := new CGDipSnapshot(100,100,10,10)
 val1 := snap.PixelScreen[100,100].rgb
 val2 := snap.PixelSnapshot[0,0].rgb
 ```
+
 
 ---
 
@@ -182,7 +202,8 @@ Example:
 match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3})
 ```
 
----
+* * *
+
 ##Advanced
 
 There is nothing stopping you from capturing multiple snapshots!
