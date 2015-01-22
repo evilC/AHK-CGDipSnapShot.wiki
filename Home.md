@@ -40,36 +40,6 @@ Note that with a Snapshot starting at `500,400`, the Screen coordinate `505,405`
 
 # Reference
 
-##Global Functiions
-###Compare(c1,c2,tolerance)
-Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
-```
-c1:			Colour 1. (Object Format, as output by ToRGB)
-c2: 		Colour 2. (Object Format, as output by ToRGB)
-tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
-
-Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
-
-Example:
-match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
-```
-
-- - -
-
-###Diff(c1,c2)
-Returns the difference between `c1` and `c2`.
-```
-c1:			Colour 1. (Object Format, as output by ToRGB)
-c2: 		Colour 2. (Object Format, as output by ToRGB)
-
-Returns an object.
-If {r:1, g: 1, b:1} and {r:3, g:3, b:3} were passed in as c1 and c2...
-The output would be:
-{r:2, b:2, g:2}
-
-Example:
-match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3})
-```
 ##Instantiating the class
 ###myobj := new CGdipSnapshot(x,y,width,height)
 Creates a new snapshot object.
@@ -254,6 +224,37 @@ Compares one snapshot with another.
 snap1.Compare(snap2)
 ```
 * * *
+
+##Global Functiions
+###Compare(c1,c2,tolerance)
+Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
+```
+c1:			Colour 1. (Object Format, as output by ToRGB)
+c2: 		Colour 2. (Object Format, as output by ToRGB)
+tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
+
+Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
+
+Example:
+match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
+```
+
+- - -
+
+###Diff(c1,c2)
+Returns the difference between `c1` and `c2`.
+```
+c1:			Colour 1. (Object Format, as output by ToRGB)
+c2: 		Colour 2. (Object Format, as output by ToRGB)
+
+Returns an object.
+If {r:1, g: 1, b:1} and {r:3, g:3, b:3} were passed in as c1 and c2...
+The output would be:
+{r:2, b:2, g:2}
+
+Example:
+match := Diff({r:1, g: 1, b:1}, {r:3, g:3, b:3})
+```
 
 ##Advanced
 
