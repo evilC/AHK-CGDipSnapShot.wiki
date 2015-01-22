@@ -34,7 +34,7 @@ snap.PixelScreen[5,5].r
 = 255
 ```
 
-Note that with a Snapshot starting at `500,400`, the Screen coordinate `505,405` and the Snapshot coordinate `5,5` are the same pixel.
+Note that with a Snapshot starting at *500,400*, the Screen coordinate *505,405* and the Snapshot coordinate *5,5* are the same pixel.
 ---
 # Reference
 
