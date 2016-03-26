@@ -30,7 +30,7 @@ snap.PixelScreen[505,405].r
 
 Retrieve the (Decimal) Red value of a pixel in the Snapshot (**Snapshot** coordinates)
 ```
-snap.PixelScreen[5,5].r
+snap.PixelSnap[5,5].r
 = 255
 ```
 
