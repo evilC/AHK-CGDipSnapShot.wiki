@@ -207,7 +207,7 @@ y: The y (screen!) coordinate to check the colour of.
 - - -
 
 ### SnapshotGetColor(x,y)
-Gets RGB value for pixel at Snapshot coordinate x,y.  
+Gets a Color object representing the RGB value for pixel at Snapshot coordinate x,y.  
 If the Snapshot starts at `100,100` then Snapshot coordinate `5,5` is equivalent to Screen coordinate `105, 105`  
 **Warning** : It is advised you use the `PixelSnap` array instead of `SnapshotGetColor`.
 ```
@@ -215,7 +215,7 @@ x: The x coordinate within the Snapshot to check the colour of.
 y: The y coordinate within the Snapshot to check the colour of.
 
 Example:
-snap.SnapshotGetColor(x,y)
+col := snap.SnapshotGetColor(x,y)
 ```
 
 * * *
@@ -223,7 +223,7 @@ snap.SnapshotGetColor(x,y)
 ## Global Functiions
 
 ### Diff(c1,c2)
-Returns the difference between `c1` and `c2`.
+Returns the difference between color objects `c1` and `c2`.
 ```
 c1:		Colour 1. (Object Format, as output by ToRGB)
 c2: 		Colour 2. (Object Format, as output by ToRGB)
