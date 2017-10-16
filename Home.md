@@ -242,14 +242,14 @@ match := Diff({r:1, g: 1, b:1}, {r:3, g:3, b:3})
 ### PixelCompare(c1,c2,tolerance)
 Compares `c1` and `c2` with a given tolerance (Between 0-255, like AHK's `PixelSearch`)
 ```
-c1:			Colour 1. (Object Format, as output by ToRGB)
+c1:		Colour 1. (Object Format, as output by ToRGB)
 c2: 		Colour 2. (Object Format, as output by ToRGB)
 tolerance: 	Max amount of difference allowed between c1 and c2. (0-255)
 
 Returns 1 if c2 was within <tolerance> of c1, or 0 if not.
 
 Example:
-match := Compare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
+match := PixelCompare({r:1, g: 1, b:1}, {r:3, g:3, b:3}, 100)
 ```
 
 - - -
