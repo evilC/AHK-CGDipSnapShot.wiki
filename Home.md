@@ -82,6 +82,11 @@ snap.GetCoords()
 = {x: 500, y: 400, w: 10, h: 10}
 ```
 
+### ScreenToSnap(x, y)  
+Converts Screen coords to SnapShot coords for a given pixel
+
+### SnapToScreen(x, y)  
+Converts SnapShot coords to Screen coords for a given pixel
 - - -
 
 ### Coords
@@ -203,6 +208,26 @@ Analagous to AHK's `PixelGetColor`.
 x: The x (screen!) coordinate to check the colour of.
 y: The y (screen!) coordinate to check the colour of.
 ```
+
+### PixelSearch(col, tol)
+Searches a snapshot for the presence of a certain colour.  
+Analagous to AHK's `PixelSearch` command.  
+`col` can either be a hex string (eg `0xFF00FF`, or a `CColor` object)
+`tol` is a tolerance value, and is optional. If omitted, will default to `20`  
+
+examples (Both do the same thing):  
+```
+res := snap.PixelSearch(0xFFAABB)
+```
+```
+col := new CColor(0xFFAABB)
+res := snap.PixelSearch(col)
+```
+Return value is an object in the form `{result: <true for colour found, false for not found>, x: <snapshot x coordinate of found pixel>, y: <snapshot y coordinate of found pixel>}`  
+
+examples:
+`{result: true, x: 100, y: 50}` - Specified colour was found at snapshot coordinate x=100, y=50  
+`{result: false}` - Specified colour was not found
 
 - - -
 
