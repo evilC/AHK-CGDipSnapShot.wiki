@@ -81,9 +81,11 @@ example:
 snap.GetCoords()
 = {x: 500, y: 400, w: 10, h: 10}
 ```
-
+- - -
 ### ScreenToSnap(x, y)  
 Converts Screen coords to SnapShot coords for a given pixel
+
+- - -
 
 ### SnapToScreen(x, y)  
 Converts SnapShot coords to Screen coords for a given pixel
@@ -208,6 +210,8 @@ Analagous to AHK's `PixelGetColor`.
 x: The x (screen!) coordinate to check the colour of.
 y: The y (screen!) coordinate to check the colour of.
 ```
+
+- - -
 
 ### PixelSearch(col, tol)
 Searches a snapshot for the presence of a certain colour.  
